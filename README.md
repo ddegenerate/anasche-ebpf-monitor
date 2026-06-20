@@ -23,7 +23,8 @@ C++ 重构版将原版的 C 用户态程序 + Python 可视化管道合并为**�
 
 ## 与 C/Python 版的架构对比
 
-![架构演进对比图](images/arch_evolution.png)
+<img width="5370" height="2970" alt="arch_evolution" src="https://github.com/user-attachments/assets/1e93904e-4aae-415b-9349-9008ad467c9e" />
+
 
 | 方面 | C/Python 版 | C++ 版 |
 |------|-------------|--------|
@@ -43,33 +44,13 @@ C++ 重构版将原版的 C 用户态程序 + Python 可视化管道合并为**�
 
 ### 进程状态机与探针挂载点
 
-```
-             sched_wakeup /                    sched_switch
-             sched_wakeup_new                  (next == 本进程)
-             (或 prev 被抢占)                   记录时间戳 T2
-             记录时间戳 T1
-                  │                                  │
-                  ▼                                  ▼
-   Sleeping ──────●──────────────────────────────────●──────▶ Running
-   (阻塞/睡眠)    入队就绪队列                      CPU 调度执行
-                  │◄──────── 调度延迟 Δt = T2 - T1 ──────────►│
-```
+<img width="4770" height="2220" alt="probe_state_machine" src="https://github.com/user-attachments/assets/56aa52b3-420e-40a1-9d04-2769aafe7a48" />
+
 
 ### 时间轴示意
 
-```
-                  T1                              T2
-                  │                               │
-时间 ─────────────●───────────────────────────────●──────────▶
-                  │                               │
-               入队就绪队列                    CPU 调度执行
-          ┌────────────────┐             ┌────────────────────┐
-          │ sched_wakeup   │             │    sched_switch    │
-          │ sched_wakeup_new             │  (next == 本进程)  │
-          │ (prev 被抢占)  │             └────────────────────┘
-          └────────────────┘
-                  │◄──────────── Δt (调度延迟) ──────────────►│
-```
+<img width="4770" height="1620" alt="scheduling_latency" src="https://github.com/user-attachments/assets/a9468feb-954e-4365-92aa-bc5b325a6dd2" />
+
 
 ### 三种入队场景
 
@@ -161,7 +142,8 @@ sudo ./anasche -v
 
 ## 运行结果
 
-![运行结果截图](images/screenshot.png)
+<img width="1472" height="568" alt="image" src="https://github.com/user-attachments/assets/d6d2a6bf-4101-4f45-b7a6-0d9debb78f1f" />
+
 
 ---
 
