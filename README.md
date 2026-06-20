@@ -241,7 +241,18 @@ anasche-ebpf-monitor/
 
 ## 版本历史
 
-### v1.1 (当前版本)
+### v1.2 (最新版，C++ 重构版)
+
+C++ 重构版已在独立分支 `c++version` 发布，将用户态程序完全用 C++ 重写，合并可视化为单一二进制，无需 Python 依赖。
+
+**主要变化：**
+
+- 单一二进制运行，无需 `| python3 dash.py` 管道
+- 内嵌 ncurses TUI（主线程 + 渲染线程生产者-消费者模型）
+- CSV 时间戳精度从秒级提升至微秒级（`timestamp_us`）
+- `unique_ptr` RAII 资源管理，替代 `goto cleanup`
+
+### v1.1
 
 **核心修复：**
 
